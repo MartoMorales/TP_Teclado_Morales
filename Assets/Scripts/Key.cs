@@ -4,10 +4,29 @@ using UnityEngine;
 
 public class Key : MonoBehaviour
 {
-int tecla = 0;
+    public KeyCode keyCode;
+    void Update()
+    {
+        ApretarTecla(keyCode);
+    }
+    
     void OnMouseDown(){
-        Debug.Log("Click en "+ gameObject.name);
-        gameObject.name = ("Tecla"+tecla);
-        tecla = tecla+1;
+        transform.Translate(0,-0.6f,0); 
+    }
+    void OnMouseUp()
+    {
+        transform.Translate(0, 0.6f, 0);
+    }
+    void ApretarTecla(KeyCode keyCode)
+    {
+        
+        if (Input.GetKeyDown(keyCode))
+        {
+            transform.Translate(0, -0.6f, 0);
+        }
+        if(Input.GetKeyUp(keyCode))
+        {
+                       transform.Translate(0, 0.6f, 0);
+        }    
     }
 }
